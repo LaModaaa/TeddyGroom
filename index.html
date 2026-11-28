@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeddyGroom — Премиальный груминг в Екатеринбурге</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #d4a373;
+      --accent-hover: #e6b98a;
+      --border: #2a2a2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    img { display: block; max-width: 100%; object-fit: cover; }
+    .container { width: min(100% - 3rem, 1200px); margin-inline: auto; }
+    
+    /* 1. Header */
+    header { position: sticky; top: 0; background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); padding: 1.2rem 0; border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.05em; }
+    .logo span { color: var(--accent); }
+    .nav { display: flex; gap: 2rem; font-size: 0.95rem; color: var(--muted); }
+    .nav a:hover { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.8rem; border-radius: 0.5rem; font-weight: 700; cursor: pointer; border: 2px solid transparent; }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 2. Hero */
+    .hero { padding: 6rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+    .hero-tag { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; margin-bottom: 1rem; display: block; }
+    .hero h1 { font-size: clamp(3rem, 5vw, 4.5rem); margin-bottom: 1.5rem; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin-bottom: 2rem; }
+    .hero-image { border-radius: 1rem; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--border); }
+    .hero-image img { width: 100%; height: 100%; }
+
+    /* 3. Advantages */
+    .section { padding: 6rem 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 3rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .card { background: var(--surface); padding: 2.5rem; border-radius: 1rem; border: 1px solid var(--border); }
+    .card h3 { font-size: 1.4rem; margin-bottom: 1rem; font-family: 'Manrope', sans-serif; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* 4. Services */
+    .service-list { display: grid; gap: 1rem; }
+    .service-item { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8rem; transition: 0.3s; }
+    .service-item:hover { border-color: var(--accent); transform: translateX(10px); }
+    .service-item h3 { font-size: 1.3rem; font-family: 'Manrope', sans-serif; }
+    .service-item .price { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+
+    /* 5. Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .gallery img { border-radius: 0.8rem; aspect-ratio: 1/1; width: 100%; height: 100%; border: 1px solid var(--border); }
+
+    /* 6. Process (ИСПРАВЛЕНО) */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .step { 
+      display: flex; flex-direction: column; gap: 0.5rem; 
+      padding-top: 1.5rem; border-top: 2px solid var(--accent); 
+    }
+    .step-num { 
+      font-family: 'Playfair Display', serif; font-size: 2.5rem; 
+      color: var(--accent); line-height: 1; margin-bottom: 0.5rem; 
+    }
+    .step h4 { font-size: 1.2rem; margin-bottom: 0.2rem; font-family: 'Manrope', sans-serif; color: var(--text); }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* 7. Team */
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .team-member img { border-radius: 1rem; aspect-ratio: 3/4; width: 100%; margin-bottom: 1rem; border: 1px solid var(--border); }
+    .team-member h4 { font-size: 1.2rem; font-family: 'Manrope', sans-serif; }
+    .team-member p { color: var(--accent); font-size: 0.9rem; }
+
+    /* 8. FAQ */
+    .faq-item { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+    .faq-item h4 { font-size: 1.1rem; margin-bottom: 0.5rem; font-family: 'Manrope', sans-serif; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    /* 9. CTA */
+    .cta { background: var(--surface); padding: 4rem; border-radius: 1rem; text-align: center; border: 1px solid var(--accent); }
+    .cta h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .cta p { color: var(--muted); margin-bottom: 2rem; }
+
+    /* 10. Contacts */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 0.5rem; }
+    .contact-info strong { font-size: 1.3rem; display: block; margin-bottom: 2rem; color: var(--text); }
+    
+    /* 11. Footer */
+    footer { padding: 3rem 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 900px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .steps-grid, .team-grid, .gallery { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .steps-grid, .team-grid, .gallery { grid-template-columns: 1fr; }
+      .service-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">Teddy<span>Groom</span></a>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#team">Мастера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://dikidi.net/ru/profile/teddygroom_1851862" class="btn btn-primary" target="_blank">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero -->
+    <section class="container hero">
+      <div>
+        <span class="hero-tag">Екатеринбург · ул. Крауля, 82</span>
+        <h1>Премиальный груминг для ваших собак</h1>
+        <p>Мы не просто стрижем. Мы создаем стиль, дарим комфорт и заботу каждому питомцу.</p>
+        <div style="display: flex; gap: 1rem;">
+          <a href="https://dikidi.net/ru/profile/teddygroom_1851862" class="btn btn-primary" target="_blank">Онлайн-запись</a>
+          <a href="tel:+79956619427" class="btn btn-outline">+7 (995) 661-94-27</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1744468713196-0e81cf22766c?auto=format&fit=crop&w=800&q=80" alt="Пудель">
+      </div>
+    </section>
+
+    <!-- 3. Advantages -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Безопасность</h3>
+            <p>Используем только гипоаллергенную косметику премиум-класса и стерильные инструменты.</p>
+          </div>
+          <div class="card">
+            <h3>Опыт</h3>
+            <p>Наши мастера имеют стаж от 5 лет и постоянно повышают квалификацию.</p>
+          </div>
+          <div class="card">
+            <h3>Без стресса</h3>
+            <p>Находим подход к самым пугливым собакам. Никакой спешки и грубости.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Услуги и цены</h2>
+        <div class="service-list">
+          <div class="service-item">
+            <h3>Комплексный груминг</h3>
+            <div class="price">от 3 500 ₽</div>
+          </div>
+          <div class="service-item">
+            <h3>Гигиена (лапы, когти, уши)</h3>
+            <div class="price">от 1 200 ₽</div>
+          </div>
+          <div class="service-item">
+            <h3>Экспресс-линька</h3>
+            <div class="price">от 2 000 ₽</div>
+          </div>
+          <div class="service-item">
+            <h3>Стрижка по породе</h3>
+            <div class="price">от 2 800 ₽</div>
+          </div>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 1.5rem;">* Точная стоимость зависит от размера собаки и состояния шерсти.</p>
+      </div>
+    </section>
+
+    <!-- 5. Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2 class="section-title">Наши работы</h2>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=400&q=80" alt="Собака 1">
+          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=400&q=80" alt="Собака 2">
+          <img src="https://images.unsplash.com/photo-1555325084-b068599743c9?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Щенок пуделя на светлом фоне">
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=400&q=80" alt="Собака 4">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Process -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Как проходит визит</h2>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h4>Запись</h4>
+            <p>Выбираете удобное время в Dikidi или по телефону.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h4>Знакомство</h4>
+            <p>Мастер оценивает состояние шерсти и обсуждает пожелания.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h4>Процедура</h4>
+            <p>Проводим все манипуляции в комфортной для собаки обстановке.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h4>Результат</h4>
+            <p>Вы забираете ухоженного и счастливого питомца.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Team -->
+    <section id="team" class="section">
+      <div class="container">
+        <h2 class="section-title">Наши мастера</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Мастер 1">
+            <h4>Анна</h4>
+            <p>Старший грумер, стаж 7 лет</p>
+          </div>
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Мастер 2">
+            <h4>Дмитрий</h4>
+            <p>Специалист по жесткошерстным породам</p>
+          </div>
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80" alt="Мастер 3">
+            <h4>Елена</h4>
+            <p>Мастер экспресс-линьки</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="faq-item">
+          <h4>С какого возраста можно стричь щенка?</h4>
+          <p>Мы принимаем щенков после полной вакцинации (обычно с 3-4 месяцев). Первый визит — это знакомство и легкая гигиена.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Что делать, если собака боится фена?</h4>
+          <p>Наши мастера работают без спешки. Мы используем специальные насадки и постепенно приучаем собаку к звуку, чтобы избежать стресса.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Нужно ли записываться заранее?</h4>
+          <p>Да, мы работаем по предварительной записи, чтобы уделить каждому питомцу максимум времени без спешки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <h2>Готовы преобразить вашу собаку?</h2>
+          <p>Запишитесь на удобное время прямо сейчас. Мы находимся по адресу: ул. Крауля, 82.</p>
+          <a href="https://dikidi.net/ru/profile/teddygroom_1851862" class="btn btn-primary" target="_blank">Записаться в Dikidi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contacts -->
+    <section id="contacts" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 class="section-title" style="margin-bottom: 2rem;">Контакты</h2>
+          <p>Адрес:</p>
+          <strong>г. Екатеринбург, ул. Крауля, 82</strong>
+          <p>Режим работы:</p>
+          <strong>Ежедневно с 10:00 до 20:00</strong>
+          <p>Телефон:</p>
+          <a href="tel:+79956619427" style="color: var(--accent); font-size: 1.5rem; font-weight: 800;">+7 (995) 661-94-27</a>
+        </div>
+        <div>
+          <h2 class="section-title" style="margin-bottom: 2rem;">Мы в соцсетях</h2>
+          <p style="color: var(--muted); margin-bottom: 1.5rem;">Следите за нашими работами и новостями.</p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="https://vk.ru/teddygroom" class="btn btn-outline" target="_blank">ВКонтакте</a>
+            <a href="https://dikidi.net/ru/profile/teddygroom_1851862" class="btn btn-outline" target="_blank">Dikidi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="container">
+    <div>&copy; 2024 TeddyGroom. Все права защищены.</div>
+    <div>Сделано с любовью к собакам.</div>
+  </footer>
+
+</body>
+</html>
